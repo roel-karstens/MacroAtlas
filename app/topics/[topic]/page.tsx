@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChainMap } from "@/components/chain-map";
-import { ElectricityCharts, InferenceCostChart, TokenMixCalculator } from "@/components/digital-charts";
-import { Container, Figure, PageIntro, TextLink } from "@/components/editorial";
-import { imageById } from "@/lib/content/images";
+import { DigitalHub } from "@/components/digital-hub";
+import { Container, PageIntro, TextLink } from "@/components/editorial";
 import { articlesForTopic } from "@/lib/content/articles";
 import { pageMetadata } from "@/lib/content/seo";
 import { topicById, topics } from "@/lib/content/topics";
@@ -41,15 +39,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
       <div className="mt-6">
         <PageIntro kicker={topic.kicker} title={topic.title} deck={topic.deck} />
       </div>
-      {topic.id === "digital-infrastructure" && imageById("digital-hero") ? (
-        <div className="mt-8">
-          <Figure image={imageById("digital-hero")!} priority />
-          <div className="mt-8">
-            <ChainMap />
-          </div>
-        </div>
-      ) : null}
-      {!topic.sections.some((section) => section.id === "research") && essays.length > 0 ? (
+      {topic.id !== "digital-infrastructure" && !topic.sections.some((section) => section.id === "research") && essays.length > 0 ? (
         <ul className="mt-8 max-w-3xl space-y-3 border-t border-[#e4e6ea] pt-6">
           {essays.map((article) => (
             <li key={article.id}>
@@ -61,6 +51,9 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
           ))}
         </ul>
       ) : null}
+      {topic.id === "digital-infrastructure" ? (
+        <DigitalHub />
+      ) : (
       <div className="mt-12 space-y-12">
         {topic.sections.map((section) => (
           <section key={section.id} id={section.id} className="scroll-mt-24 border-t border-[#e4e6ea] pt-8">
@@ -81,20 +74,9 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
                 <SeriesNotice {...yieldUnavailable} />
               </div>
             ) : null}
-            {topic.id === "digital-infrastructure" && section.id === "data-centers" ? (
-              <div className="mt-6 max-w-3xl">
-                <ElectricityCharts />
-              </div>
-            ) : null}
             {topic.id === "food-agriculture" && section.id === "mechanisms" ? (
               <div className="mt-6">
                 <FoodChain />
-              </div>
-            ) : null}
-            {topic.id === "digital-infrastructure" && section.id === "capabilities" ? (
-              <div className="mt-6 max-w-3xl">
-                <InferenceCostChart />
-                <TokenMixCalculator />
               </div>
             ) : null}
             {section.id === "research" ? (
@@ -121,6 +103,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
           </section>
         ))}
       </div>
+      )}
       {topic.id === "food-agriculture" ? <FoodNotes /> : null}
     </Container>
   );

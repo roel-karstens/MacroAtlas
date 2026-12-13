@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { ChartToolbar } from "@/components/chart-toolbar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -57,9 +58,20 @@ function AnchorChart({
           <h3 className="text-base font-medium">{title}</h3>
           <p className="text-sm text-[#3f4651]">{geography} · TWh per year</p>
         </div>
-        <Button type="button" variant="outline" className="h-11 rounded-none px-3" aria-expanded={showTable} aria-controls={tableId} onClick={() => setShowTable((value) => !value)}>
-          {showTable ? "Hide table" : "Show table"}
-        </Button>
+        <ChartToolbar
+          showTable={showTable}
+          tableId={tableId}
+          onToggle={() => setShowTable((value) => !value)}
+          filename={geography === "World" ? "iea-data-center-electricity.csv" : "lbnl-us-data-center-electricity.csv"}
+          header={["When", "TWh per year", "How stated", "Status", "Scenario"]}
+          rows={shown.map((point) => [
+            point.yearLabel,
+            point.precision === "exceeding" ? `>${point.valueTwh}` : point.valueTwh,
+            point.precision,
+            point.status,
+            point.scenario ?? "",
+          ])}
+        />
       </div>
       {futures.length > 0 ? (
         <fieldset className="mb-3">
@@ -233,9 +245,14 @@ export function InferenceCostChart() {
           <h3 className="text-base font-medium">Inference price at a fixed threshold</h3>
           <p className="text-sm text-[#3f4651]">$ per million tokens, log scale. MMLU at the 64.8 threshold and GPQA above 50% are separate tests, not one intelligence scale.</p>
         </div>
-        <Button type="button" variant="outline" className="h-11 rounded-none px-3" aria-expanded={showTable} aria-controls={tableId} onClick={() => setShowTable((value) => !value)}>
-          {showTable ? "Hide table" : "Show table"}
-        </Button>
+        <ChartToolbar
+          showTable={showTable}
+          tableId={tableId}
+          onToggle={() => setShowTable((value) => !value)}
+          filename="inference-price-endpoints.csv"
+          header={["When", "Threshold", "USD per million tokens", "Note"]}
+          rows={inferenceCostEndpoints.map((point) => [point.period, point.threshold, point.usdPerMillionTokens, point.modelNote])}
+        />
       </div>
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Comparison of reported inference-price endpoints in dollars per million tokens. MMLU at the 64.8 threshold and GPQA above 50 percent are separate tests, not one intelligence scale. Dashed connectors compare the two reported endpoints of each threshold and are not an observed monthly path." className="block w-full" style={{ aspectRatio: `${width} / ${height}` }}>
         {[0.1, 1, 10, 20].filter((tick) => tick >= 0.07 && tick <= 20).map((tick) => (

@@ -76,12 +76,19 @@ describe("content graph", () => {
     expect(blob).not.toMatch(/guaranteed return/i);
     const digital = topicById("digital-infrastructure");
     expect(digital?.sections.map((section) => section.id)).toEqual([
-      "chips",
-      "data-centers",
-      "networks",
-      "activity",
-      "capabilities",
+      "overview",
+      "system",
+      "value",
+      "dynamics",
+      "economy",
+      "outlook",
+      "indicators",
     ]);
+    expect(JSON.stringify(digital)).toMatch(/Can the grid keep up with computing/);
+    expect(JSON.stringify(digital)).toMatch(/draft cabinet decision of 10 June 2022/i);
+    expect(JSON.stringify(digital)).not.toMatch(/final cabinet decision/i);
+    expect(JSON.stringify(digital)).not.toMatch(/Enexis/);
+    expect(JSON.stringify(digital)).toMatch(/What power do Dutch data centres run on/);
     const dossier = articles.find((article) => article.slug === "the-physical-digital-chain");
     expect(dossier?.imageId).toBe("digital-hero");
     const hero = imageById("digital-hero");
