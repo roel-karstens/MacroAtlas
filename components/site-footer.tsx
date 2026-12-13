@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { footerNav } from "@/lib/content/registry";
+import { footerIndex, footerNav } from "@/lib/content/registry";
 
 export function SiteFooter() {
   return (
@@ -12,7 +12,18 @@ export function SiteFooter() {
           </p>
         </div>
         <div>
-          <nav aria-label="Secondary">
+          <nav aria-label="Index">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {footerIndex.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="underline-offset-4 hover:underline">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Secondary" className="mt-4">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {footerNav.map((item) => (
                 <li key={item.href}>

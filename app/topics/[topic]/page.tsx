@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DigitalHub } from "@/components/digital-hub";
+import { DigitalHashForward } from "@/components/hash-forward";
 import { Container, PageIntro, TextLink } from "@/components/editorial";
 import { articlesForTopic } from "@/lib/content/articles";
+import { readingMinutes } from "@/lib/content/articles";
 import { pageMetadata } from "@/lib/content/seo";
 import { topicById, topics } from "@/lib/content/topics";
-import { FoodNotes } from "@/components/food-notes";
-import { FoodChain } from "@/components/food-chain";
-import { SeriesNotice, brentUnavailable, yieldUnavailable } from "@/components/series-notice";
 
 export function generateStaticParams() {
   return topics.map((topic) => ({ topic: topic.id }));
@@ -18,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   const { topic: id } = await params;
   const topic = topicById(id);
   return pageMetadata({
-    title: topic?.title ?? "Topic",
-    description: topic?.deck ?? "A Macro Atlas topic.",
+    title: topic?.title ?? "Theme",
+    description: topic?.intro[0] ?? topic?.deck ?? "A Macro Atlas theme.",
     path: `/topics/${id}`,
   });
 }
@@ -32,79 +30,35 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
 
   return (
     <Container className="py-12">
+      {topic.id === "digital-infrastructure" ? <DigitalHashForward /> : null}
       <p className="text-sm text-[#3f4651]">
-        <TextLink href="/topics">Topics</TextLink>
+        <TextLink href="/topics">Themes</TextLink>
         <span> / {topic.title}</span>
       </p>
-      <div className="mt-6">
-        <PageIntro kicker={topic.kicker} title={topic.title} deck={topic.deck} />
-      </div>
-      {topic.id !== "digital-infrastructure" && !topic.sections.some((section) => section.id === "research") && essays.length > 0 ? (
-        <ul className="mt-8 max-w-3xl space-y-3 border-t border-[#e4e6ea] pt-6">
-          {essays.map((article) => (
-            <li key={article.id}>
-              <Link href={`/topics/${topic.id}/${article.slug}`} className="text-lg underline underline-offset-4">
-                {article.title}
-              </Link>
-              <p className="mt-1 text-sm text-[#3f4651]">{article.deck}</p>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      {topic.id === "digital-infrastructure" ? (
-        <DigitalHub />
-      ) : (
-      <div className="mt-12 space-y-12">
-        {topic.sections.map((section) => (
-          <section key={section.id} id={section.id} className="scroll-mt-24 border-t border-[#e4e6ea] pt-8">
-            <p className="text-sm text-[#3f4651]">{section.kicker}</p>
-            <h2 className="mt-2 max-w-3xl font-display text-4xl leading-none font-semibold">{section.heading}</h2>
-            {section.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="mt-4 max-w-3xl leading-relaxed">
-                {paragraph}
-              </p>
-            ))}
-            {section.id === "track" && topic.id === "energy" ? (
-              <div className="mt-6 max-w-3xl">
-                <SeriesNotice {...brentUnavailable} />
-              </div>
-            ) : null}
-            {section.id === "track" && topic.id === "rates-inflation" ? (
-              <div className="mt-6 max-w-3xl">
-                <SeriesNotice {...yieldUnavailable} />
-              </div>
-            ) : null}
-            {topic.id === "food-agriculture" && section.id === "mechanisms" ? (
-              <div className="mt-6">
-                <FoodChain />
-              </div>
-            ) : null}
-            {section.id === "research" ? (
-              <ul className="mt-5 space-y-3">
-                {essays.map((article) => (
-                  <li key={article.id}>
-                    <Link href={`/topics/${topic.id}/${article.slug}`} className="text-lg underline underline-offset-4">
-                      {article.title}
-                    </Link>
-                    <p className="mt-1 max-w-2xl text-sm text-[#3f4651]">{article.deck}</p>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {section.links ? (
-              <ul className="mt-4 space-y-2 text-sm">
-                {section.links.map((link) => (
-                  <li key={link.href}>
-                    <TextLink href={link.href}>{link.label}</TextLink>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </section>
+      <div className="mt-6 max-w-[70ch]">
+        <PageIntro kicker="Theme" title={topic.title} deck={topic.intro[0]} />
+        {topic.intro.slice(1).map((paragraph) => (
+          <p key={paragraph} className="mt-4 leading-relaxed">
+            {paragraph}
+          </p>
         ))}
       </div>
-      )}
-      {topic.id === "food-agriculture" ? <FoodNotes /> : null}
+      <ol className="mt-12 max-w-[70ch] space-y-8 border-t border-[#e4e6ea] pt-8">
+        {essays.map((article, index) => (
+          <li key={article.id}>
+            <p className="text-sm text-[#3f4651]">{String(index + 1).padStart(2, "0")}</p>
+            <h2 className="mt-2 text-2xl font-medium leading-snug">
+              <Link href={`/topics/${topic.id}/${article.slug}`} className="underline-offset-4 hover:underline">
+                {article.title}
+              </Link>
+            </h2>
+            <p className="mt-2 leading-relaxed">{article.deck}</p>
+            <p className="mt-2 text-sm text-[#3f4651]">
+              {readingMinutes(article)} min read · Updated {article.updated}
+            </p>
+          </li>
+        ))}
+      </ol>
     </Container>
   );
 }

@@ -2,104 +2,60 @@ import Link from "next/link";
 import { CbsDeliveryChart } from "@/components/cbs-delivery-chart";
 import { ElectricityCharts, InferenceCostChart, TokenMixCalculator } from "@/components/digital-charts";
 import { IllustrativeGrowthChart } from "@/components/illustrative-growth-chart";
-import { TextLink } from "@/components/editorial";
 import { SystemMap } from "@/components/system-map";
 import { digitalIndicators } from "@/lib/content/digital-indicators";
 import { sourceById } from "@/lib/content/sources";
-import { topicById } from "@/lib/content/topics";
 import { cbsSideActivityGwh, cbsSizeYears, classSumGwh } from "@/lib/data/cbs-datacenters";
 import { grossMarginFilings } from "@/lib/data/gross-margins";
 import { formatNumber } from "@/lib/format";
 
-const aliases: Record<string, string[]> = {
-  overview: ["data-centers"],
-  system: ["networks"],
-  value: ["chips"],
-  dynamics: ["capabilities"],
-  indicators: ["activity"],
-};
-
-export function DigitalHub() {
-  const topic = topicById("digital-infrastructure");
-  if (!topic) return null;
+export function GridFigure({ sectionId }: { sectionId: string }) {
   const latest = cbsSizeYears[cbsSizeYears.length - 1];
-  const previous = cbsSizeYears[cbsSizeYears.length - 2];
-
-  return (
-    <div className="mt-10">
-      <nav aria-label="On this page" className="max-w-3xl">
-        <ol className="space-y-1 text-sm">
-          {topic.sections.map((section, index) => (
-            <li key={section.id}>
-              <a className="underline-offset-4 hover:underline" href={`#${section.id}`}>
-                {index + 1}. {section.heading}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-      <div className="mt-10 space-y-12">
-        {topic.sections.map((section) => (
-          <section key={section.id} id={section.id} className="scroll-mt-24 border-t border-[#e4e6ea] pt-8">
-            {(aliases[section.id] ?? []).map((alias) => (
-              <span key={alias} id={alias} className="sr-only">
-                {alias}
-              </span>
-            ))}
-            <p className="text-sm text-[#3f4651]">{section.kicker}</p>
-            <h2 className="mt-2 max-w-3xl font-display text-4xl leading-none font-semibold">{section.heading}</h2>
-            {section.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="mt-4 max-w-3xl leading-relaxed">
-                {paragraph}
-              </p>
-            ))}
-            {section.id === "overview" ? <OverviewEvidence latestTotal={latest.reportedTotalGwh} previousTotal={previous.reportedTotalGwh} classSum={classSumGwh(latest)} /> : null}
-            {section.id === "system" ? (
-              <div className="mt-6">
-                <SystemMap />
-              </div>
-            ) : null}
-            {section.id === "value" ? <MarginTable /> : null}
-            {section.id === "dynamics" ? (
-              <div className="mt-6 max-w-3xl">
-                <InferenceCostChart />
-                <TokenMixCalculator />
-              </div>
-            ) : null}
-            {section.id === "outlook" ? (
-              <div className="mt-6 max-w-3xl space-y-8">
-                <ElectricityCharts />
-                <IllustrativeGrowthChart />
-              </div>
-            ) : null}
-            {section.id === "indicators" ? <IndicatorTable /> : null}
-            {section.links && section.links.length > 0 ? (
-              <ul className="mt-4 space-y-2 text-sm">
-                {section.links.map((link) => (
-                  <li key={link.href}>
-                    <TextLink href={link.href}>{link.label}</TextLink>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </section>
-        ))}
+  if (sectionId === "overview") {
+    return <OverviewEvidence latestTotal={latest.reportedTotalGwh} previousTotal={cbsSizeYears[cbsSizeYears.length - 2].reportedTotalGwh} classSum={classSumGwh(latest)} chartOnly />;
+  }
+  if (sectionId === "system") {
+    return (
+      <div className="mt-6">
+        <SystemMap />
       </div>
-    </div>
-  );
+    );
+  }
+  if (sectionId === "value") return <MarginTable />;
+  if (sectionId === "dynamics") {
+    return (
+      <div className="mt-6">
+        <InferenceCostChart />
+        <TokenMixCalculator />
+      </div>
+    );
+  }
+  if (sectionId === "outlook") {
+    return (
+      <div className="mt-6 space-y-8">
+        <ElectricityCharts />
+        <IllustrativeGrowthChart />
+      </div>
+    );
+  }
+  if (sectionId === "indicators") return <IndicatorTable />;
+  return null;
 }
 
 function OverviewEvidence({
   latestTotal,
   previousTotal,
   classSum,
+  chartOnly = false,
 }: {
   latestTotal: number;
   previousTotal: number;
   classSum: number;
+  chartOnly?: boolean;
 }) {
   return (
-    <div className="mt-6 max-w-3xl">
+    <div className="mt-6">
+      {chartOnly ? null : (
       <ol className="space-y-5">
         <li>
           <p className="text-sm font-medium">Observation, provisional for 2025</p>
@@ -124,7 +80,8 @@ function OverviewEvidence({
           </p>
         </li>
       </ol>
-      <div className="mt-8">
+      )}
+      <div className={chartOnly ? "" : "mt-8"}>
         <CbsDeliveryChart />
       </div>
       <details className="mt-6 border border-[#e4e6ea] p-4">

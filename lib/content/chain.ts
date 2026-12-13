@@ -19,7 +19,7 @@ export const chainStages: ChainStage[] = [
     notThis: "Not a directed circuit and not the Brent series.",
     links: [
       { href: "/topics/energy", label: "Energy topic" },
-      { href: "/topics/digital-infrastructure#overview", label: "Dutch data-centre electricity" },
+      { href: "/topics/digital-infrastructure/can-the-grid-keep-up#overview", label: "Dutch data-centre electricity" },
     ],
   },
   {
@@ -30,7 +30,7 @@ export const chainStages: ChainStage[] = [
     summary:
       "Fiber, switching, and the public network are how a hall is reached. They are not the electricity, and they are not a user-percentage.",
     notThis: "Not drawn on the Gulf oil atlas, and not a Cloudflare series.",
-    links: [{ href: "/topics/digital-infrastructure#system", label: "How the system fits together" }],
+    links: [{ href: "/topics/digital-infrastructure/can-the-grid-keep-up#system", label: "How the system fits together" }],
   },
   {
     id: "fabs",
@@ -59,7 +59,7 @@ export const chainStages: ChainStage[] = [
     kind: "stage",
     summary: "Boards, accelerators, and the racks that hold them. A rack is a piece of equipment, not the electricity it will draw once it is on.",
     notThis: "Not nameplate megawatts and not a benchmark score.",
-    links: [{ href: "/topics/digital-infrastructure#value", label: "Reported gross margins" }],
+    links: [{ href: "/topics/digital-infrastructure/can-the-grid-keep-up#value", label: "Reported gross margins" }],
   },
   {
     id: "operations",
@@ -82,7 +82,7 @@ export const chainStages: ChainStage[] = [
     summary:
       "Training and inference people actually run. A benchmark score, a price per token, and a latency are three readings of that use. They are not a percent of a general system.",
     notThis: "Not an AGI meter and not a delivery date.",
-    links: [{ href: "/topics/digital-infrastructure#dynamics", label: "Why the chain is changing" }],
+    links: [{ href: "/topics/digital-infrastructure/can-the-grid-keep-up#dynamics", label: "Why the chain is changing" }],
   },
 ];
 

@@ -14,6 +14,8 @@ export type Topic = {
   navLabel: string;
   kicker: string;
   deck: string;
+  /** A few sentences on why the theme matters. The theme page shows this, then the articles. */
+  intro: string[];
   sections: TopicSection[];
 };
 
@@ -24,6 +26,10 @@ export const topics: Topic[] = [
     navLabel: "Energy",
     kicker: "Oil",
     deck: "One chain, from the Gulf to a margin. Oil is the only energy subject in this edition.",
+    intro: [
+      "Oil is the energy subject in this edition: a physical chain from the Gulf to an operating margin.",
+      "The articles separate a ship, a tonne and a barrel. The calculator uses a price you type. It does not read a price off the map.",
+    ],
     sections: [
       {
         id: "understand",
@@ -87,7 +93,11 @@ export const topics: Topic[] = [
     title: "Rates and inflation",
     navLabel: "Rates & inflation",
     kicker: "Bond yields",
-    deck: "A limited file: one government yield series, one explainer, and a sensitivity calculator.",
+    deck: "A limited file: one explainer, and a sensitivity calculator. No plotted yield series.",
+    intro: [
+      "A yield you type changes a bond price by a formula you can check. Inflation matters once you have decided what it does to that yield.",
+      "This edition does not plot a consumer-price series, and it does not plot the ECB 10-year yield. The calculator starts from an illustrative 3 percent.",
+    ],
     sections: [
       {
         id: "understand",
@@ -151,7 +161,11 @@ export const topics: Topic[] = [
     title: "Digital infrastructure",
     navLabel: "Digital infrastructure",
     kicker: "The question",
-    deck: "Can the grid keep up with computing? A dated reading of Dutch deliveries, the connection queue, and the global scenarios. Interpretation, not a forecast.",
+    deck: "Computing now runs into electricity and into the wait for a grid connection. The Netherlands is the worked example.",
+    intro: [
+      "Computing now runs into electricity and into the wait for a grid connection. The Netherlands is where that constraint shows up in the statistics.",
+      "One article asks whether the grid can keep up. The other keeps the units apart: orders, wafers, capacity and energy.",
+    ],
     sections: [
       {
         id: "overview",
@@ -237,6 +251,10 @@ export const topics: Topic[] = [
     navLabel: "Food & agriculture",
     kicker: "From a cargo price to a receipt",
     deck: "Why food gets more expensive, and why the grocery bill does not fall just because a world price does.",
+    intro: [
+      "A world commodity price and a grocery bill are different objects. One can fall while the other stays high.",
+      "The articles keep an eight-month commodity table, euro-area shop prices, and the geography of wheat exports in separate pieces.",
+    ],
     sections: [
       {
         id: "observed",

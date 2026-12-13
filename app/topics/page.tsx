@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Container, PageIntro } from "@/components/editorial";
-import { articlesForTopic } from "@/lib/content/articles";
+import { articlesForTopic, readingMinutes } from "@/lib/content/articles";
 import { pageMetadata } from "@/lib/content/seo";
+import { themesInOrder } from "@/lib/content/registry";
 import { topics } from "@/lib/content/topics";
 
 export const metadata = pageMetadata({
-  title: "Questions",
-  description: "Questions on oil, bond yields, computing and food. Each one opens with a dated answer. Materials and currencies are not links.",
+  title: "Themes",
+  description: "Energy, digital infrastructure, food and agriculture, and rates. Each theme is a short list of articles.",
   path: "/topics",
 });
 
@@ -14,30 +15,31 @@ export default function TopicsPage() {
   return (
     <Container className="py-12">
       <PageIntro
-        kicker="Questions"
-        title="Start with a question."
-        deck="Energy is the oil chain and a calculator. Rates is a yield you type, not a plotted ECB series. Digital infrastructure names units and cited anchors. Food separates an eight-month commodity table from the grocery index, and asks where wheat exports come from. Materials and currencies are not links."
+        kicker="Themes"
+        title="Four themes."
+        deck="Energy, digital infrastructure, food and agriculture, and rates. Materials and currencies are not themes in this edition."
       />
-      <div className="mt-12 grid gap-6 md:grid-cols-2">
-        {topics.map((topic) => (
-          <article key={topic.id} className="border border-[#e4e6ea] p-6">
-            <p className="text-sm text-[#3f4651]">{topic.kicker}</p>
-            <h2 className="mt-2 font-display text-5xl leading-none font-semibold">
+      <div className="mt-12 space-y-12">
+        {themesInOrder(topics).map((topic) => (
+          <section key={topic.id} className="max-w-[70ch] border-t border-[#e4e6ea] pt-8">
+            <h2 className="font-display text-4xl leading-none font-semibold">
               <Link href={`/topics/${topic.id}`} className="underline-offset-4 hover:underline">
                 {topic.title}
               </Link>
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#3f4651]">{topic.deck}</p>
-            <ul className="mt-5 space-y-2 text-sm">
+            <p className="mt-4 leading-relaxed text-[#3f4651]">{topic.intro[0]}</p>
+            <ul className="mt-6 space-y-5">
               {articlesForTopic(topic.id).map((article) => (
                 <li key={article.id}>
-                  <Link href={`/topics/${topic.id}/${article.slug}`} className="underline underline-offset-4">
+                  <Link href={`/topics/${topic.id}/${article.slug}`} className="text-lg underline underline-offset-4">
                     {article.title}
                   </Link>
+                  <p className="mt-1 leading-relaxed">{article.deck}</p>
+                  <p className="mt-1 text-sm text-[#3f4651]">{readingMinutes(article)} min read</p>
                 </li>
               ))}
             </ul>
-          </article>
+          </section>
         ))}
       </div>
     </Container>
