@@ -25,10 +25,10 @@ export const topics: Topic[] = [
     title: "Energy",
     navLabel: "Energy",
     kicker: "Oil",
-    deck: "One chain, from the Gulf to a margin. Oil is the only energy subject in this edition.",
+    deck: "The oil chain, from the Gulf to a margin, and the week Dutch wind and sun dropped.",
     intro: [
-      "Oil is the energy subject in this edition: a physical chain from the Gulf to an operating margin.",
-      "The articles separate a ship, a tonne and a barrel. The calculator uses a price you type. It does not read a price off the map.",
+      "Oil runs from the Gulf to an operating margin. A separate essay follows the week Dutch wind and sun dropped.",
+      "The oil articles separate a ship, a tonne and a barrel. The calculator uses a price you type. It does not read a price off the map.",
     ],
     sections: [
       {
@@ -48,9 +48,12 @@ export const topics: Topic[] = [
         kicker: "Explore",
         heading: "The atlas is this topic, drawn",
         paragraphs: [
-          "The atlas uses the same place and connection records as the articles. Terminals, pipeline endpoints, and the Hormuz corridor can be filtered and selected. Capacities and flows are blank on purpose. The coastline is Natural Earth, clipped and simplified. It is not a chart for navigation, and there is no live traffic.",
+          "The atlas uses the same place and connection records as the oil articles. Terminals, pipeline endpoints, and the Hormuz corridor can be filtered and selected. Capacities and flows are blank on purpose. The coastline is Natural Earth, clipped and simplified. It is not a chart for navigation, and there is no live traffic. The same page colours European countries by the 2025 share of generation from wind and solar, gas, nuclear, or coal. The Netherlands is selected when that layer opens.",
         ],
-        links: [{ href: "/atlas", label: "Open the atlas" }],
+        links: [
+          { href: "/atlas#gulf", label: "Open the Gulf places" },
+          { href: "/atlas#power", label: "Open the European power mix" },
+        ],
       },
       {
         id: "track",
@@ -63,9 +66,9 @@ export const topics: Topic[] = [
       {
         id: "research",
         kicker: "Research",
-        heading: "Two essays, one chain",
+        heading: "The essays",
         paragraphs: [
-          "The Hormuz question separates vessel passage, tonnage, and estimated oil volume, and lists what would invalidate a direct jump to price. From barrel to margin walks the same places into the operating-profit identity, with a numerical example that matches the tests.",
+          "The Hormuz question separates vessel passage, tonnage, and estimated oil volume, and lists what would invalidate a direct jump to price. From barrel to margin walks the same places into the operating-profit identity, with a numerical example that matches the tests. Dunkelflaute is the electricity essay: the week of 3–7 December 2026, and what can cover a shortage that lasts days rather than hours.",
         ],
       },
       {

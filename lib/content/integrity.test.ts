@@ -26,7 +26,7 @@ const knownPaths = new Set<string>([
 ]);
 
 describe("content graph", () => {
-  it("publishes two energy essays and one rates explainer, each substantive", () => {
+  it("publishes the energy essays and one rates explainer, each substantive", () => {
     expect(articles.map((article) => article.slug)).toEqual([
       "the-hormuz-question",
       "from-barrel-to-margin",
@@ -35,11 +35,14 @@ describe("content graph", () => {
       "the-physical-digital-chain",
       "why-the-grocery-bill-lags",
       "where-wheat-comes-from",
+      "dunkelflaute",
     ]);
     for (const article of articles) {
       expect(countWords(article)).toBeGreaterThan(700);
       expect(topicById(article.topicId)).toBeTruthy();
-      expect(article.published).toBe(article.slug === "can-the-grid-keep-up" ? "2026-12-13" : "2026-11-07");
+      expect(article.published).toBe(
+        article.slug === "dunkelflaute" || article.slug === "can-the-grid-keep-up" ? "2026-12-13" : "2026-11-07",
+      );
     }
   });
 

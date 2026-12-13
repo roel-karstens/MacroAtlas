@@ -357,6 +357,147 @@ export const sources: Source[] = [
     rights:
       "Original generated images made for this edition. No stock license and no photographer are claimed. Do not treat them as news photography.",
   },
+  {
+    id: "cbs-86266",
+    title: "Electricity and heat; production, inputs and capacity by energy carrier",
+    publisher: "Statistics Netherlands (CBS)",
+    url: "https://www.cbs.nl/nl-nl/cijfers/detail/86266NED",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Dutch gross electricity production, 2015–2025, total of central and decentral generation, table 86266NED. Shares on the page are computed from the GWh column. 2025 is revised provisional. 2015–2024 are marked final. The 2024 period description still says nader voorlopig; the status field and the table note say final.",
+    rights:
+      "CC BY 4.0. data.overheid.nl lists dataset 86266NED as CC-BY (4.0), updated 3 December 2026. CBS site copyright (https://www.cbs.nl/nl-nl/over-ons/website/copyright), read 13 December 2026, applies CC BY 4.0 unless a part says otherwise. Attribute CBS. No endorsement.",
+  },
+  {
+    id: "cbs-82610",
+    title: "Renewable electricity; production and capacity",
+    publisher: "Statistics Netherlands (CBS)",
+    url: "https://www.cbs.nl/nl-nl/cijfers/detail/82610NED",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Normalised gross renewable production and its share of Dutch electricity consumption. 2025: 66,447 million kWh, 55.07%. 2024: 50.62%. The unadjusted 2025 gross renewable total is 65,914 million kWh, 53.96% of consumption. 2025 is revised provisional.",
+    rights:
+      "CC BY 4.0. data.overheid.nl lists the English table 82610ENG as CC-BY (4.0). The Dutch table 82610NED is the extract used. CBS site copyright applies CC BY 4.0 unless a part says otherwise. Attribute CBS. No endorsement.",
+  },
+  {
+    id: "cbs-renewable-summary-2025",
+    title: "Renewable energy in the Netherlands 2025, summary",
+    publisher: "Statistics Netherlands (CBS)",
+    url: "https://dashboards.cbs.nl/longreads/2026/hernieuwbare-energie-in-nederland-2025/samenvatting.html",
+    retrieved: "2026-12-13",
+    usedFor:
+      "CBS’s own rounding of the normalised series: 66 billion kWh and 55% of consumption in 2025, and 51% in 2024. The page uses the unrounded StatLine cells beside that rounding.",
+    rights:
+      "CBS website content. The copyright page, read 13 December 2026, applies CC BY 4.0 unless a part says otherwise. Attribute CBS. No endorsement. The summary is not a substitute for tables 82610NED and 86266NED.",
+  },
+  {
+    id: "ember-yearly-electricity-2025",
+    title: "Yearly electricity data, 2025",
+    publisher: "Ember",
+    url: "https://ember-energy.org/data/yearly-electricity-data/",
+    retrieved: "2026-12-13",
+    usedFor:
+      "European generation shares for 2025, the latest year in the file last modified 1 December 2026. EU wind and solar 30.2% of generation. Netherlands wind and solar 46.1%, wind 25.0%, fossil 45.8%. Not the CBS gross boundary.",
+    rights:
+      "The dataset page states that all content is released under a Creative Commons Attribution licence (CC BY 4.0). Attribute Ember. File: https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+  },
+  {
+    id: "energy-charts-public-power",
+    title: "Energy-Charts public net generation and load",
+    publisher: "Fraunhofer ISE, energy-charts.info",
+    url: "https://api.energy-charts.info/v2/public_power?country=nl&start=2025-12-13&end=2026-12-12",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Netherlands 15-minute public net generation and load, 13 December 2025 00:00 through 12 December 2026 23:45 Europe/Amsterdam. Germany is stored as hourly means of the same endpoint. Residual load is load minus wind minus solar. Five Dutch quarter-hours are blank. No price series is in the file.",
+    rights:
+      "The API response licence field, and the API catalogue, say CC BY 4.0 with attribution to energy-charts.info unless that field says otherwise. These generation and load responses said CC BY 4.0. Attribute energy-charts.info.",
+  },
+  {
+    id: "energy-charts-day-ahead-not-shown",
+    title: "Day-ahead prices, cited and not graphed",
+    publisher: "energy-charts.info, attributing Bundesnetzagentur | SMARD.de",
+    url: "https://www.smard.de/en/datennutzung",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Not plotted. Two cited quarter-hours from the Energy-Charts price endpoint, re-derived 13 December 2026: Netherlands 16:45–17:00 on 3 December 2026 was €925.32/MWh; DK1 in that quarter was €1,004.02/MWh. The highest Netherlands quarter in 3–7 December was €929.57/MWh at 18:00 on 3 December. 29 of 120 hourly means were above €500/MWh. A 41-hour count was not reproduced.",
+    rights:
+      "Energy-Charts labelled the Netherlands and DK1 price responses CC BY 4.0 from Bundesnetzagentur | SMARD.de. SMARD’s data-use page, read the same day, says wholesale-price licensing is under review in the HEDWIG proceeding and that a new concept is still being written. The series is not republished. EPEX Spot is not used.",
+  },
+  {
+    id: "cbs-data-centres-2025",
+    title: "Data centres consume 5 percent of the Netherlands’ electricity",
+    publisher: "Statistics Netherlands (CBS)",
+    url: "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Electricity supplied to data centres in 2025: 5,664 GWh, 5.0% of Dutch electricity consumption, provisional. 2024 was 4.6%. An estimate of 142 GWh for data facilities inside other organisations is not in the 5.0%.",
+    rights:
+      "CBS news page, 18 November 2026. Site copyright applies CC BY 4.0 unless a part says otherwise. The photograph credit on the page is not reused. Attribute CBS. No endorsement.",
+  },
+  {
+    id: "tennet-mvz-2026",
+    title: "Monitor Voorzieningszekerheid 2026",
+    publisher: "TenneT",
+    url: "https://www.tennet.eu/nl/over-tennet/publicaties/rapport-monitor-voorzieningszekerheid",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Scenario results and method. Working target of 4 hours of shortage a year, which the report says is not yet a formally approved LOLE standard. Batteries and demand response stay limited in a long shortage. Gas and hydrogen are treated as the same capacity if the plant rating is unchanged; hydrogen burn is expected to stay small because hydrogen is relatively expensive. Neighbouring countries also show shortages.",
+    rights:
+      "TenneT publication, listed on the publications page as published 10 June 2026. The public report text was read on 13 December 2026. Linked, and quoted only for the figures named in the essay. No broader reproduction of the report.",
+  },
+  {
+    id: "nl-capacity-mechanism-2026",
+    title: "Letter to parliament on electricity adequacy, 19 June 2026",
+    publisher: "Minister of Climate and Green Growth, States General",
+    url: "https://zoek.officielebekendmakingen.nl/kst-29023-705.html",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Kamerstuk 29023, nr. 705. The table comparing MLZ 2025, ERAA 2025 and MVZ 2026. The choice of a market-wide capacity mechanism. The €300–600 million illustration, and Belgium’s €183 million and €125 million. Coal excluded; gas, hydrogen and biomass allowed. Data centres named as a driver of the higher demand path, and as load with little flexibility. LionLink named, without a megawatt figure.",
+    rights:
+      "Official parliamentary paper, published 23 June 2026. Dutch government works are public. This edition quotes the figures and the policy choice. It does not reproduce the letter.",
+  },
+  {
+    id: "eu-electricity-market-design-2024",
+    title: "Regulation (EU) 2024/1747, electricity market design",
+    publisher: "European Union",
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1747",
+    retrieved: "2026-12-13",
+    usedFor:
+      "The requirement to assess flexibility needs at least by season, by day and by hour, and to consider demand response and storage. Not a technology choice and not a price.",
+    rights: "EUR-Lex text of Regulation (EU) 2024/1747 of 13 June 2024. Official journal text. Quoted for the obligation, not reproduced.",
+  },
+  {
+    id: "iea-batteries-2026",
+    title: "Battery storage, Global Energy Review 2026, and the 29 May 2026 commentary",
+    publisher: "International Energy Agency",
+    url: "https://www.iea.org/reports/global-energy-review-2026/technology-battery-storage",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Most new projects still cluster around two hours; a rising share can run four hours or more. The commentary says projects commissioned in 2025 averaged three hours, from about two hours in 2023, and that global battery costs fell by more than 90% from 2010 to 2025. The commentary attributes the project file to BNEF. This edition cites IEA’s published sentences and does not copy a BNEF database.",
+    rights:
+      "The Global Energy Review 2026 battery page states Licence: CC BY 4.0. Attribute IEA. Commentary: https://www.iea.org/commentaries/battery-storage-is-scaling-up-and-taking-on-a-larger-system-role",
+  },
+  {
+    id: "tennet-norned",
+    title: "NorNed",
+    publisher: "TenneT",
+    url: "https://www.tennet.eu/projects/norned",
+    retrieved: "2026-12-13",
+    usedFor:
+      "The cable between the Netherlands and Norway: 580 km, 700 MW, in service since 2008, joint with Statnett. TenneT describes imports of Norwegian hydropower as easier to control than wind. No pumped-storage capacity for Norway is taken from this page.",
+    rights: "TenneT project page, read 13 December 2026. The 700 MW and 580 km are TenneT’s figures. Linked, not republished as a dataset.",
+  },
+  {
+    id: "entsoe-eraa-2025",
+    title: "European Resource Adequacy Assessment 2025",
+    publisher: "ENTSO-E",
+    url: "https://www.entsoe.eu/eraa/",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Named because the Dutch letter prints ERAA 2025 loss-of-load figures after ACER’s amended approval on 24 April 2026: 9.0 hours in 2028, 12.0 in 2030, 15.4 in 2033, 17.87 in 2035. Those four numbers are taken from the letter’s table, not re-read off an ENTSO-E chart.",
+    rights:
+      "ENTSO-E assessment. The figures used are the ones the Dutch government printed in Kamerstuk 29023, nr. 705. This edition does not copy the ERAA data files.",
+  },
 ];
 
 export function sourceById(id: string) {

@@ -12,6 +12,7 @@ import { FoodComparison } from "@/components/food-comparison";
 import { FoodLevelSketch } from "@/components/food-level-sketch";
 import { BondModelPanel } from "@/components/bond-model-panel";
 import { OilModelPanel } from "@/components/oil-model-panel";
+import { ElectricityFigure } from "@/components/electricity-figures";
 import { Container, TextLink } from "@/components/editorial";
 import { ScenarioFan } from "@/components/scenario-fan";
 import { articleBySlug, articles, articlesForTopic, readingMinutes } from "@/lib/content/articles";
@@ -19,6 +20,7 @@ import { topicById } from "@/lib/content/topics";
 import { sourceById } from "@/lib/content/sources";
 import { wikipediaAdaptation } from "@/lib/content/rights";
 import { pageMetadata } from "@/lib/content/seo";
+import { electricityShortAnswer } from "@/lib/data/electricity";
 import { wheatShortAnswer } from "@/lib/data/wheat-story";
 import { WheatExporterTable, WheatHarvest, WheatMaps, WheatTimeline } from "@/components/wheat-question";
 
@@ -57,7 +59,12 @@ export default async function ArticlePage({
   const article = articleBySlug(topic, slug);
   if (!article) notFound();
   const theme = topicById(article.topicId);
-  const standfirst = article.id === "where-wheat-comes-from" ? wheatShortAnswer() : article.shortAnswer || article.deck;
+  const standfirst =
+    article.id === "where-wheat-comes-from"
+      ? wheatShortAnswer()
+      : article.id === "dunkelflaute"
+        ? electricityShortAnswer()
+        : article.shortAnswer || article.deck;
   const others = articlesForTopic(article.topicId).filter((item) => item.id !== article.id);
 
   return (
@@ -143,7 +150,10 @@ export default async function ArticlePage({
                       <Link href={`/sources#${id}`} className="underline underline-offset-4">
                         {source.title}
                       </Link>
-                      <span className="text-[#3f4651]"> · {source.publisher} · retrieved {source.retrieved}</span>
+                      <span className="text-[#3f4651]">
+                        {" "}
+                        · {source.publisher} · retrieved {source.retrieved}
+                      </span>
                     </li>
                   );
                 })}
@@ -173,6 +183,7 @@ export default async function ArticlePage({
 }
 
 function ArticleFigure({ articleId, sectionId }: { articleId: string; sectionId: string }) {
+  if (articleId === "dunkelflaute" && sectionId !== "method") return <ElectricityFigure sectionId={sectionId} />;
   if (articleId === "can-the-grid-keep-up") return <GridFigure sectionId={sectionId} />;
   if (articleId === "the-physical-digital-chain" && sectionId === "data-centers") {
     return (
