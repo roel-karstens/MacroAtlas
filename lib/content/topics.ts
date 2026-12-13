@@ -14,6 +14,8 @@ export type Topic = {
   navLabel: string;
   kicker: string;
   deck: string;
+  /** A few sentences on why the theme matters. The theme page shows this, then the articles. */
+  intro: string[];
   sections: TopicSection[];
 };
 
@@ -24,6 +26,10 @@ export const topics: Topic[] = [
     navLabel: "Energy",
     kicker: "Oil",
     deck: "One chain, from the Gulf to a margin. Oil is the only energy subject in this edition.",
+    intro: [
+      "Oil is the energy subject in this edition: a physical chain from the Gulf to an operating margin.",
+      "The articles separate a ship, a tonne and a barrel. The calculator uses a price you type. It does not read a price off the map.",
+    ],
     sections: [
       {
         id: "understand",
@@ -34,7 +40,7 @@ export const topics: Topic[] = [
         ],
         links: [
           { href: "/topics/energy/the-hormuz-question", label: "Read the Hormuz question" },
-          { href: "/topics/digital-infrastructure", label: "Server power is a different topic" },
+          { href: "/topics/digital-infrastructure", label: "Digital infrastructure" },
         ],
       },
       {
@@ -87,7 +93,11 @@ export const topics: Topic[] = [
     title: "Rates and inflation",
     navLabel: "Rates & inflation",
     kicker: "Bond yields",
-    deck: "A limited file: one government yield series, one explainer, and a sensitivity calculator.",
+    deck: "A limited file: one explainer, and a sensitivity calculator. No plotted yield series.",
+    intro: [
+      "A yield you type changes a bond price by a formula you can check. Inflation matters once you have decided what it does to that yield.",
+      "This edition does not plot a consumer-price series, and it does not plot the ECB 10-year yield. The calculator starts from an illustrative 3 percent.",
+    ],
     sections: [
       {
         id: "understand",
@@ -141,7 +151,7 @@ export const topics: Topic[] = [
         ],
         links: [
           { href: "/topics/rates-inflation/when-yields-move#limits", label: "Read the limits" },
-          { href: "/topics/digital-infrastructure", label: "A data center is not this yield" },
+          { href: "/topics/digital-infrastructure", label: "Digital infrastructure: power, chips and the grid" },
         ],
       },
     ],
@@ -150,67 +160,88 @@ export const topics: Topic[] = [
     id: "digital-infrastructure",
     title: "Digital infrastructure",
     navLabel: "Digital infrastructure",
-    kicker: "Chips, power, networks, use, and tests",
-    deck: "A physical chain for computing. Reported electricity anchors and a fixed-threshold inference price. Not a live feed.",
+    kicker: "The question",
+    deck: "Computing now runs into electricity and into the wait for a grid connection. The Netherlands is the worked example.",
+    intro: [
+      "Computing now runs into electricity and into the wait for a grid connection. The Netherlands is where that constraint shows up in the statistics.",
+      "One article asks whether the grid can keep up. The other keeps the units apart: orders, wafers, capacity and energy.",
+    ],
     sections: [
       {
-        id: "chips",
-        kicker: "Chips and hardware",
-        heading: "Orders, revenue, wafers, and working chips are different counts",
+        id: "overview",
+        kicker: "Overview",
+        heading: "Can the grid keep up with computing?",
         paragraphs: [
-          "ASML’s quarterly materials separate bookings, revenue, and systems delivered. TSMC’s 12-inch-equivalent wafer shipments are an area of wafers, not a count of good chips and not a dollar total. Industry sales, including a three-month moving average, are billings. Memory prices are not in this edition.",
-        ],
-        links: [
-          { href: "/topics/digital-infrastructure/the-physical-digital-chain#chips", label: "Read the hardware section" },
-          { href: "/sources#asml-quarterly", label: "ASML source note" },
-          { href: "/sources#tsmc-quarterly-2026-q3", label: "TSMC source note" },
+          "Computing now grows as fast as power and grid connections allow. The Netherlands shows it early. That is an interpretation of the records below. It is not a forecast.",
+          "Three records sit under the sentence. A national delivery, a queue for grid capacity, and a global scenario. They do not say which project will be built. Capacity is still not utilisation, and neither is energy.",
         ],
       },
       {
-        id: "data-centers",
-        kicker: "Data centers and power",
-        heading: "Capacity is not utilization, and neither is energy",
+        id: "system",
+        kicker: "System",
+        heading: "How the chain fits together",
         paragraphs: [
-          "Nameplate megawatts are what a site was built to hold. Utilization is the share in use. Energy is power times time, metered or explicitly estimated. The chart marks only the years LBNL and the IEA state. It does not fill the years between them. The oil topic’s Brent series is not a server-load series.",
-        ],
-        links: [
-          { href: "/topics/energy", label: "Energy, which stays the oil chain" },
-          { href: "/sources#iea-energy-and-ai", label: "IEA Energy and AI" },
+          "The drawing is a schematic of roles. A solid line is a physical link or a money link. Cause and policy are dashed, and they stay off until you switch them on. Nothing on the drawing is a measured flow of electrons, wafers, or euros.",
+          "Select a node, or press Enter on it. The panel states the role, what goes in, what comes out, one indicator, and the Dutch anchor. Escape closes the panel.",
         ],
       },
       {
-        id: "networks",
-        kicker: "Networks and connectivity",
-        heading: "People online are not traffic",
+        id: "value",
+        kicker: "Value capture",
+        heading: "Who earns what",
         paragraphs: [
-          "World Bank indicator IT.NET.USER.ZS is the share of people using the internet. It is not bytes and not latency. The country series is not copied. Cloudflare Radar is not used, because its API is non-commercial. No cable is added to the oil map.",
-        ],
-        links: [
-          { href: "/sources#world-bank-internet-users", label: "Internet users indicator" },
-          { href: "/atlas", label: "Atlas, still the Gulf oil map" },
+          "Gross margin is what a filing prints: revenue minus the cost of revenue, as a share of revenue. It is not an order book, not a wafer count, and not the return a Dutch data-centre operator earns. The table has three printed margins. It has no market sizes. The last two rows are gaps.",
         ],
       },
       {
-        id: "activity",
-        kicker: "Digital activity",
-        heading: "Name the unit before calling it demand",
+        id: "dynamics",
+        kicker: "Dynamics",
+        heading: "Why it is changing",
         paragraphs: [
-          "Users, requests, tokens, and revenue answer different questions. This edition has no activity series and no live dashboard. A later chart would have to say whether the line is observed, an estimate, or a forecast.",
-        ],
-        links: [{ href: "/methodology", label: "Labels for observed, estimate, and scenario" }],
-      },
-      {
-        id: "capabilities",
-        kicker: "AI capabilities and costs",
-        heading: "A benchmark is a test, a version, a cost, and a latency",
-        paragraphs: [
-          "Epoch’s training-compute figures are estimates of operations for a named run. MLPerf scores a fixed workload at a benchmark version. Stanford’s AI Index and Artificial Analysis’s methodology are compilations and methods, not a single progress percent. This page states no share of the way to a general system and no deadline. A cloud hourly price is meaningful only for an exact configuration, and none is copied. Paying for a multi-year hall is a financing question; the bond sketch is that tool, not a valuation.",
+          "Demand, the price of a fixed test, the density of a rack, the queue, and the rules do different work.",
+          "Demand is the IEA path: about 415 TWh in 2024, an estimate, and about 945 TWh in 2030 in the base case, an official scenario. The chart is in the outlook.",
+          "Efficiency is the published price of passing one fixed test. A lower token price is not a lower electricity bill for a Dutch hall.",
+          "Power density is missing. There is no Dutch figure here in kilowatts per rack or watts per square metre. Nameplate megawatts remain a capacity, not energy.",
+          "The mid-2026 offtake queue is 15,498 businesses. The share that belongs to data centres is unknown, so the queue is a constraint on connections, not a measure of computing.",
+          "Draft cabinet decision of 10 June 2022 limiting hyperscale data centres to two areas; current legal status not verified. The EU energy-efficiency directive requires reporting from halls with installed IT power of at least 500 kW. CBS describes a Dutch reporting duty that follows that article. This page does not copy those reports.",
         ],
         links: [
-          { href: "/topics/digital-infrastructure/the-physical-digital-chain#capabilities", label: "Read the capabilities section" },
+          { href: "/topics/digital-infrastructure/the-physical-digital-chain", label: "What physically limits computing" },
+        ],
+      },
+      {
+        id: "economy",
+        kicker: "Wider economy",
+        heading: "Who else is affected",
+        paragraphs: [
+          "A hall buys power, borrows to build, and takes land, water and a place in a queue that other businesses are also standing in.",
+          "Electricity demand and the price of power are the energy question. The fuel mix behind a Dutch data-centre kilowatt-hour is not on this page.",
+          "Financing a multi-year hall is a yield you type. The bond sketch is that calculation. Rates and inflation is the page that says what the yield is and is not.",
+          "Space, water and residual heat are not quantified here. Congestion is. The 15,498 businesses waiting for offtake capacity include firms that are not data centres. A data centre that takes a connection is a connection those other firms do not get yet. The data-centre share of the queue is unknown.",
+        ],
+        links: [
+          { href: "/topics/energy", label: "What power do Dutch data centres run on?" },
           { href: "/models/bond-sensitivity", label: "Bond sensitivity, a financing sketch" },
           { href: "/topics/rates-inflation", label: "Rates and inflation" },
         ],
+      },
+      {
+        id: "outlook",
+        kicker: "Outlook",
+        heading: "What is projected, and what is not",
+        paragraphs: [
+          "The world chart is the IEA’s scenarios. The United States chart is the LBNL range. Both are official scenarios, or estimates where the source says so. The Netherlands has no official forecast in the sources this page uses. CBS publishes the history and marks 2025 as provisional.",
+          "The slider applies a growth rate you choose to the 2025 CBS total of 5,664 GWh and carries it five years. The label on the chart says what that mark is. It is not a forecast.",
+        ],
+      },
+      {
+        id: "indicators",
+        kicker: "Indicators",
+        heading: "What to watch",
+        paragraphs: [
+          "A figure stays only if the unit, the date, the source and the label are visible. Observation, estimate, official scenario and illustrative are different claims. Rows with no number are on the list so the absence is visible. Activity and traffic are missing. Memory prices are missing.",
+        ],
+        links: [{ href: "/methodology", label: "How observed, estimate and scenario are labelled" }],
       },
     ],
   },
@@ -220,6 +251,10 @@ export const topics: Topic[] = [
     navLabel: "Food & agriculture",
     kicker: "From a cargo price to a receipt",
     deck: "Why food gets more expensive, and why the grocery bill does not fall just because a world price does.",
+    intro: [
+      "A world commodity price and a grocery bill are different objects. One can fall while the other stays high.",
+      "The articles keep an eight-month commodity table, euro-area shop prices, and the geography of wheat exports in separate pieces.",
+    ],
     sections: [
       {
         id: "observed",

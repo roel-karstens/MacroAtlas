@@ -10,15 +10,29 @@ export const site = {
   availableLocales: ["en"] as const,
   edition: "November 2026",
   description:
-    "A guide to the physical economy: where oil, wheat and computing come from, how those prices reach a bill, and calculators you can check. Dated snapshots, not investment advice.",
+    "Dated articles on oil, wheat, computing and bond yields. Charts and calculators sit inside the articles. Not investment advice.",
 };
 
+export const themeOrder = ["energy", "digital-infrastructure", "food-agriculture", "rates-inflation"] as const;
+
+export function themesInOrder<T extends { id: string }>(items: T[]) {
+  return themeOrder.map((id) => items.find((item) => item.id === id)).filter((item): item is T => item != null);
+}
+
 export const primaryNav = [
-  { href: "/topics", label: "Questions" },
-  { href: "/atlas", label: "Atlas" },
-  { href: "/models", label: "Tools" },
+  { href: "/topics/energy", label: "Energy" },
+  { href: "/topics/digital-infrastructure", label: "Digital" },
+  { href: "/topics/food-agriculture", label: "Food" },
+  { href: "/topics/rates-inflation", label: "Rates" },
   { href: "/sources", label: "Sources" },
   { href: "/about", label: "About" },
+] as const;
+
+/** Atlas and calculators stay at their URLs. They are not primary destinations. */
+export const footerIndex = [
+  { href: "/atlas", label: "Maps" },
+  { href: "/models", label: "Calculators" },
+  { href: "/topics", label: "Themes" },
 ] as const;
 
 export const footerNav = [
@@ -31,7 +45,11 @@ export const footerNav = [
 ] as const;
 
 export function allInternalHrefs() {
-  const hrefs = new Set<string>([...primaryNav.map((item) => item.href), ...footerNav.map((item) => item.href)]);
+  const hrefs = new Set<string>([
+    ...primaryNav.map((item) => item.href),
+    ...footerNav.map((item) => item.href),
+    ...footerIndex.map((item) => item.href),
+  ]);
   for (const topic of topics) {
     hrefs.add(`/topics/${topic.id}`);
     for (const section of topic.sections) {

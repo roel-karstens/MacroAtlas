@@ -266,6 +266,88 @@ export const sources: Source[] = [
       "Eurostat’s copyright notice (https://ec.europa.eu/eurostat/help/copyright-notice), read 7 November 2026, authorises reuse of its statistical data if the source is acknowledged. Modifications must be stated, with a disclaimer that Eurostat is not responsible. The index points and annual rates drawn are Eurostat’s figures. The percent rise between January 2020 and September 2026 is a Macro Atlas ratio of two of those points. Eurostat is not responsible for that ratio. Source: Eurostat, prc_hicp_minr, https://doi.org/10.2908/PRC_HICP_MINR, accessed 7 November 2026.",
   },
   {
+    id: "cbs-datacenter-electricity",
+    title: "Electricity delivered to data centres in the Netherlands, 2017–2025",
+    publisher: "Statistics Netherlands (CBS)",
+    url: "https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Published 18 November 2026. The news release states 5,664 GWh delivered in 2025 (5.0% of consumption; 4.6% in 2024), a 12% rise, about 50 large sites taking more than 90%, and second place in the EU. The maatwerk workbook https://www.cbs.nl/-/media/_excel/2026/47/datacenters_elektriciteit_2017_2025.xlsx is the size-class table: 2025 classes 374 and 5,289 GWh sum to 5,663 against a reported 5,664. Shares in the workbook are 5.02% and 4.55%. 2025 is provisional. Side-activity deliveries, 142 GWh in 2025, are CBS’s estimate and are excluded from the 5,664. The EU share table is the news release, including the countries it prints as missing.",
+    rights:
+      "CBS copyright page, https://www.cbs.nl/en-gb/about-us/website/copyright, read 13 December 2026: unless otherwise stated, website content is CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Statistics Netherlands must be cited. The reuse must not imply CBS endorsement. The charts are Macro Atlas drawings of the stated figures, not CBS graphics. The ANP photograph on the news page is not reused.",
+  },
+  {
+    id: "netbeheer-queue",
+    title: "Feiten en cijfers, offtake queue",
+    publisher: "Netbeheer Nederland",
+    url: "https://www.netbeheernederland.nl/feiten-en-cijfers",
+    retrieved: "2026-12-13",
+    usedFor:
+      "One fact: 15,498 businesses waiting for offtake capacity in mid-2026. The page describes these as unique applications for a new or heavier large-user connection that have not yet been granted. The share that is data centres is not stated. No other figure from the page is copied, and no dataset is redistributed.",
+    rights:
+      "Licence unknown. The figure is cited with a link to the page. This edition does not claim a right to republish the page or a downloadable queue file.",
+  },
+  {
+    id: "nvidia-10q-fy2027-q3",
+    title: "NVIDIA Form 10-Q for the quarter ended 25 October 2026",
+    publisher: "NVIDIA Corporation",
+    url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    retrieved: "2026-12-13",
+    usedFor:
+      "US GAAP gross margin of 74.8% for the three months ended 25 October 2026, as printed in the Form 10-Q. Gross profit $86,676 million and revenue $115,844 million are the income-statement lines used to check that percent. No other line is stored.",
+    rights: "Company disclosure filed with the US Securities and Exchange Commission. Linked, not republished. No licence to reproduce the filing is claimed.",
+  },
+  {
+    id: "tsmc-consolidated-2026-q3",
+    title: "TSMC consolidated financial statements for the nine months ended 30 September 2026",
+    publisher: "Taiwan Semiconductor Manufacturing Company",
+    url: "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Consolidated statement of comprehensive income for the three months ended 30 September 2026. The percent column prints gross profit as 66. Net revenue NT$1,494,243,284 and gross profit NT$992,378,650 are the lines. The ratio 66.4% to one decimal is Macro Atlas arithmetic on those two lines, not a figure printed in that column and not a slide-deck figure. Twelve-inch-equivalent wafer shipments remain an area measure and are still not stored.",
+    rights: "Company disclosure. Linked, not republished. No licence to reproduce the filing is claimed.",
+  },
+  {
+    id: "asml-q3-2026",
+    title: "ASML third-quarter 2026 results and US GAAP statements",
+    publisher: "ASML",
+    url: "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Press release of 14 October 2026, datelined Veldhoven. It states a gross margin of 57.5%. The US GAAP statements at https://www.investor.asml.com/static-files/d310262b-d037-485d-83b5-92c93cc462f0 print the same 57.5% and 121 lithography systems sold in the quarter ended 27 September 2026. Those systems exclude metrology and inspection. Gross profit €6,699.8 million and total net sales €11,662.0 million are the lines behind the printed margin. The investor slide deck is not the source.",
+    rights: "Company disclosure. Linked, not republished. No licence to reproduce the statements is claimed.",
+  },
+  {
+    id: "nl-hyperscale-draft-2022",
+    title: "Draft decision on hyperscale data centres, 10 June 2022",
+    publisher: "Government of the Netherlands",
+    url: "https://www.rijksoverheid.nl/actueel/nieuws/2022/06/10/kabinet-beperkt-mogelijkheid-tot-vestiging-hyperscale-datacentra",
+    retrieved: "2026-12-13",
+    usedFor:
+      "The 10 June 2022 news item says the cabinet agreed to a draft decision limiting new hyperscale data centres, with two areas excepted, and that the draft would go to parliament and to consultation. This edition does not verify whether that draft is in force.",
+    rights: "Government news page, linked. The text used here is a short description of that draft. Current legal status is not verified.",
+  },
+  {
+    id: "eu-eed-2023-1791",
+    title: "Directive (EU) 2023/1791, energy efficiency",
+    publisher: "European Union",
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L1791",
+    retrieved: "2026-12-13",
+    usedFor:
+      "Article 12 requires Member States to have owners and operators of data centres with an installed IT power demand of at least 500 kW make the Annex VII information public, with stated exceptions. CBS’s workbook says Dutch centres at that threshold report to the Netherlands Enterprise Agency following that article. This edition does not copy the European database and does not audit Dutch transposition.",
+    rights: "EUR-Lex text of Directive (EU) 2023/1791. Linked. No database of reported hall indicators is copied.",
+  },
+  {
+    id: "digital-open-gaps",
+    title: "Figures deliberately left out of the digital page",
+    publisher: "Macro Atlas",
+    url: "/methodology",
+    retrieved: "2026-12-13",
+    usedFor:
+      "A pointer, not a dataset. No number is taken from here. The open gaps are a data-centre operator’s gross margin, the ACM weighted average cost of capital, a Dutch power density, water use, residual heat, land take, the fuel mix behind the load, memory prices, and traffic.",
+    rights: "Editorial note. It does not fill a missing series.",
+  },
+  {
     id: "generated-illustrations",
     title: "Generated illustrations for this edition",
     publisher: "Macro Atlas",
