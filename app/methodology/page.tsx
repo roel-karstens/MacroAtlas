@@ -52,7 +52,7 @@ export default function MethodologyPage() {
         <section>
           <h2 className="text-2xl font-medium">Map</h2>
           <p className="mt-3">
-            The atlas page holds two maps. The crop map is Natural Earth 1:110m, public domain, equirectangular from 84°N to 58°S, coloured by share of reported FAOSTAT tonnes. The Gulf window is Natural Earth 1:10m land, public domain, clipped and simplified on 7 November 2026. Place coordinates come from Wikipedia pages retrieved that day and are place or port points, not surveyed berths. The Hormuz corridor and the Habshan–Fujairah line are schematic geometries. The East–West pipeline is described and not drawn. Cable is a reserved mode with no objects. No capacity, flow, or AIS track is published.
+            The atlas page holds three layers. The crop map is Natural Earth 1:110m, public domain, equirectangular from 84°N to 58°S, coloured by share of reported FAOSTAT tonnes. The power layer uses the same coastline, framed on Europe, and colours Ember’s 2025 share of generation. It is not the CBS gross mix. The Gulf window is Natural Earth 1:10m land, public domain, clipped and simplified on 7 November 2026. Place coordinates come from Wikipedia pages retrieved that day and are place or port points, not surveyed berths. The Hormuz corridor and the Habshan–Fujairah line are schematic geometries. The East–West pipeline is described and not drawn. Cable is a reserved mode with no objects. No capacity, flow, or AIS track is published.
           </p>
         </section>
         <section>

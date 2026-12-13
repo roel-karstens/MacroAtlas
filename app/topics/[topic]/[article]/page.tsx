@@ -18,6 +18,8 @@ import { modelById } from "@/lib/content/models";
 import { sourceById } from "@/lib/content/sources";
 import { wikipediaAdaptation } from "@/lib/content/rights";
 import { pageMetadata } from "@/lib/content/seo";
+import { ElectricityFigure } from "@/components/electricity-figures";
+import { electricityShortAnswer } from "@/lib/data/electricity";
 import { wheatShortAnswer } from "@/lib/data/wheat-story";
 import { WheatExporterTable, WheatHarvest, WheatMaps, WheatTimeline } from "@/components/wheat-question";
 
@@ -62,11 +64,15 @@ export default async function ArticlePage({
       </h1>
       <p className="mt-5 max-w-2xl text-xl leading-relaxed text-[#3f4651]">{article.deck}</p>
       <p className="mt-4 text-sm text-[#3f4651]">Published {article.published}. Macro Atlas editorial desk. No individual analyst credential is claimed. Last content check: {article.updated}. Coverage is the dated extracts named in Sources, not a live feed.</p>
-      {article.shortAnswer || article.id === "where-wheat-comes-from" ? (
+      {article.shortAnswer || article.id === "where-wheat-comes-from" || article.id === "dunkelflaute" ? (
         <aside className="mt-8 max-w-3xl border border-[#d9d3c6] bg-white p-5">
           <p className="text-xs font-medium tracking-wide text-[#8a5a12]">Short answer</p>
           <p className="mt-2 text-lg leading-relaxed">
-            {article.id === "where-wheat-comes-from" ? wheatShortAnswer() : article.shortAnswer}
+            {article.id === "where-wheat-comes-from"
+              ? wheatShortAnswer()
+              : article.id === "dunkelflaute"
+                ? electricityShortAnswer()
+                : article.shortAnswer}
           </p>
         </aside>
       ) : null}
@@ -130,6 +136,7 @@ export default async function ArticlePage({
                   {article.id === "where-wheat-comes-from" && section.id === "exporters" ? <WheatExporterTable /> : null}
                   {article.id === "where-wheat-comes-from" && section.id === "harvest" ? <WheatHarvest /> : null}
                   {article.id === "where-wheat-comes-from" && section.id === "black-sea" ? <WheatTimeline /> : null}
+                  {article.id === "dunkelflaute" ? <ElectricityFigure sectionId={section.id} /> : null}
                   {section.links ? (
                     <ul className="mt-4 space-y-2 text-sm">
                       {section.links.map((link) => (
@@ -153,8 +160,10 @@ export default async function ArticlePage({
               ? "A disruption does not translate directly into a price forecast. The drawing below has no numbers. The model asks you to type a price."
               : article.id === "the-physical-digital-chain"
                 ? "The charts cite stated electricity anchors and four separate inference-price endpoints. The token-mix box is arithmetic you type. Oil stays on the energy topic. A financing assumption stays on the bond sketch. Neither one is a chip count."
-                : article.id === "where-wheat-comes-from"
-                  ? "The maps and the table use FAOSTAT tonnes. They do not set a grocery price. The bill question is a different page."
+                  : article.id === "dunkelflaute"
+                  ? "The week is Energy-Charts public generation and load. The flat line is illustrative. Day-ahead prices are cited, not plotted. The adequacy ranges are TenneT and ERAA scenarios, published in the government letter."
+                  : article.id === "where-wheat-comes-from"
+                    ? "The maps and the table use FAOSTAT tonnes. They do not set a grocery price. The bill question is a different page."
                   : article.id === "why-the-grocery-bill-lags"
                     ? "The shop charts are Eurostat. The world index is an eight-month table, not a chart. The wheat map is a separate question."
                     : model?.summary}

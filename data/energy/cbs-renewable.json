@@ -1,0 +1,99 @@
+{
+  "retrieved": "2026-12-13",
+  "table": "82610NED",
+  "publisher": "CBS",
+  "url": "https://opendata.cbs.nl/ODataApi/odata/82610NED/TypedDataSet",
+  "statline": "https://www.cbs.nl/nl-nl/cijfers/detail/82610NED",
+  "license": "CC BY 4.0",
+  "definition": "Total renewable sources. Normalised gross production is weather-corrected under the EU Renewable Energy Directive and is compared with electricity consumption, not with generation. 2025 is revised provisional.",
+  "rows": [
+    {
+      "year": 2015,
+      "status": "final",
+      "normalisedGrossMlnKwh": 13152,
+      "normalisedShareOfConsumptionPct": 11.04,
+      "grossMlnKwh": 13685,
+      "grossShareOfConsumptionPct": 11.49
+    },
+    {
+      "year": 2016,
+      "status": "final",
+      "normalisedGrossMlnKwh": 15073,
+      "normalisedShareOfConsumptionPct": 12.55,
+      "grossMlnKwh": 14777,
+      "grossShareOfConsumptionPct": 12.31
+    },
+    {
+      "year": 2017,
+      "status": "final",
+      "normalisedGrossMlnKwh": 16673,
+      "normalisedShareOfConsumptionPct": 13.81,
+      "grossMlnKwh": 17437,
+      "grossShareOfConsumptionPct": 14.44
+    },
+    {
+      "year": 2018,
+      "status": "final",
+      "normalisedGrossMlnKwh": 18533,
+      "normalisedShareOfConsumptionPct": 15.18,
+      "grossMlnKwh": 18892,
+      "grossShareOfConsumptionPct": 15.47
+    },
+    {
+      "year": 2019,
+      "status": "final",
+      "normalisedGrossMlnKwh": 22277,
+      "normalisedShareOfConsumptionPct": 18.23,
+      "grossMlnKwh": 22796,
+      "grossShareOfConsumptionPct": 18.65
+    },
+    {
+      "year": 2020,
+      "status": "final",
+      "normalisedGrossMlnKwh": 31924,
+      "normalisedShareOfConsumptionPct": 26.41,
+      "grossMlnKwh": 32740,
+      "grossShareOfConsumptionPct": 27.14
+    },
+    {
+      "year": 2021,
+      "status": "final",
+      "normalisedGrossMlnKwh": 40706,
+      "normalisedShareOfConsumptionPct": 33.25,
+      "grossMlnKwh": 40433,
+      "grossShareOfConsumptionPct": 33.03
+    },
+    {
+      "year": 2022,
+      "status": "final",
+      "normalisedGrossMlnKwh": 46512,
+      "normalisedShareOfConsumptionPct": 39.65,
+      "grossMlnKwh": 48093,
+      "grossShareOfConsumptionPct": 41.0
+    },
+    {
+      "year": 2023,
+      "status": "final",
+      "normalisedGrossMlnKwh": 53838,
+      "normalisedShareOfConsumptionPct": 46.42,
+      "grossMlnKwh": 56952,
+      "grossShareOfConsumptionPct": 49.1
+    },
+    {
+      "year": 2024,
+      "status": "final",
+      "normalisedGrossMlnKwh": 60714,
+      "normalisedShareOfConsumptionPct": 50.62,
+      "grossMlnKwh": 62374,
+      "grossShareOfConsumptionPct": 52.01
+    },
+    {
+      "year": 2025,
+      "status": "revised-provisional",
+      "normalisedGrossMlnKwh": 66447,
+      "normalisedShareOfConsumptionPct": 55.07,
+      "grossMlnKwh": 65914,
+      "grossShareOfConsumptionPct": 53.96
+    }
+  ]
+}

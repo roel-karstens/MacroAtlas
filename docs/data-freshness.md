@@ -8,5 +8,10 @@ This edition is a dated snapshot. Do not describe a figure as current unless the
 - Ukraine’s 2021 and 2023/2024 figures are not a like-for-like territory. Do not state that occupied areas were excluded unless a later file says so.
 - The FAO Food Price Index stays an eight-month table. Do not restore the monthly file or replot it.
 - Do not restore Pink Sheet Brent or the ECB 10-year series.
+- CBS table 86266NED (gross electricity, GWh) and table 82610NED (normalised renewable production as a share of consumption) were retrieved 13 December 2026. 2025 is revised provisional. 2015–2024 are marked final. The 2024 period description on 86266NED still says nader voorlopig.
+- Ember yearly electricity data was retrieved 13 December 2026 from the file last modified 1 December 2026. 2025 is the latest year. EU wind and solar is 30.2% of generation.
+- Energy-Charts public net generation and load for the Netherlands (15-minute) and Germany (stored as hourly means) cover 13 December 2025 00:00 through 12 December 2026 23:45, local time. Retrieved 13 December 2026. Licence on those responses: CC BY 4.0, attribution energy-charts.info. Five Dutch quarter-hours are blank. Day-ahead prices are not in the files: SMARD’s wholesale-price licence is under review.
+- TenneT Monitor Voorzieningszekerheid 2026 and Kamerstuk 29023, nr. 705 (19 June 2026) were read 13 December 2026. The loss-of-load ranges are scenario averages, not a forecast. The four-hour target is not yet a formally approved reliability standard. Regulation (EU) 2024/1747, the IEA battery pages and the TenneT NorNed page were read the same day.
+- Do not add Enexis series. Do not plot an EPEX price path.
 - When a number on the homepage changes, change the sentence in the same commit. Do not bump an article `updated` date if the prose and figures are unchanged.
 - Black Sea context uses the United Nations pages retrieved 7 November 2026: Joint Coordination Centre established 27 July 2022; Initiative not renewed after 17 July 2023; over 32 million metric tons to 45 countries while it ran. Do not describe shipping in 2026.

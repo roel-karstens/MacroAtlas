@@ -6,7 +6,7 @@ import { topics } from "@/lib/content/topics";
 
 export const metadata = pageMetadata({
   title: "Questions",
-  description: "Questions on oil, bond yields, computing and food. Each one opens with a dated answer. Materials and currencies are not links.",
+  description: "Questions on oil, electricity, bond yields, computing and food. Each one opens with a dated answer. Materials and currencies are not links.",
   path: "/topics",
 });
 
@@ -16,7 +16,7 @@ export default function TopicsPage() {
       <PageIntro
         kicker="Questions"
         title="Start with a question."
-        deck="Energy is the oil chain and a calculator. Rates is a yield you type, not a plotted ECB series. Digital infrastructure names units and cited anchors. Food separates an eight-month commodity table from the grocery index, and asks where wheat exports come from. Materials and currencies are not links."
+        deck="Energy holds the oil chain and an essay on the December 2026 dunkelflaute. Rates is a yield you type, not a plotted ECB series. Digital infrastructure names units and cited anchors. Food separates an eight-month commodity table from the grocery index, and asks where wheat exports come from. Materials and currencies are not links."
       />
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {topics.map((topic) => (
