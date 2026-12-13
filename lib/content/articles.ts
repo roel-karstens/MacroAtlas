@@ -216,6 +216,112 @@ export const articles: Article[] = [
     ],
   },
   {
+    id: "can-the-grid-keep-up",
+    slug: "can-the-grid-keep-up",
+    topicId: "digital-infrastructure",
+    title: "Can the grid keep up with computing?",
+    deck: "Computing now grows as fast as power and grid connections allow. The Netherlands shows it early. An interpretation, not a forecast.",
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    locationIds: [],
+    sourceIds: [
+      "cbs-datacenter-electricity",
+      "netbeheer-queue",
+      "iea-energy-and-ai",
+      "lbnl-us-data-centers-2024",
+      "nvidia-10q-fy2027-q3",
+      "tsmc-consolidated-2026-q3",
+      "asml-q3-2026",
+      "stanford-ai-index",
+      "nl-hyperscale-draft-2022",
+      "eu-eed-2023-1791",
+      "digital-open-gaps",
+      "cloudflare-radar-not-used",
+    ],
+    sections: [
+      {
+        id: "overview",
+        kicker: "01",
+        heading: "What the records say",
+        paragraphs: [
+          "Computing now grows as fast as power and grid connections allow. The Netherlands shows it early. That is an interpretation of the records below. It is not a forecast.",
+          "Three records sit under the sentence. A national delivery, a queue for grid capacity, and a global scenario. They do not say which project will be built. Capacity is still not utilisation, and neither is energy.",
+          "Observation, provisional for 2025. Statistics Netherlands, 18 November 2026, CC BY 4.0. Electricity delivered to Dutch data centres whose main activity is the data centre was 5,664 GWh in 2025. The news release states that this was 5.0 percent of national electricity consumption, against 4.6 percent in 2024, and that deliveries rose 12 percent from 2024. The workbook prints the shares as 5.02 percent and 4.55 percent, and the totals as 5,664 GWh and 5,060 GWh. The news release says about 50 large sites, each taking at least 10 GWh a year, account for more than 90 percent. The workbook counts connections in that class, rounded to a multiple of five, and prints 50 for 2025. One firm can have more than one connection. The Netherlands has the second-highest share in the EU on CBS’s 2024 comparison. The size classes in 2025 sum to 5,663 GWh. CBS notes that rounding can leave the total off the sum of the parts.",
+          "Observation. Licence unknown. Netbeheer Nederland’s facts page, read 13 December 2026, states that 15,498 businesses were waiting for offtake grid capacity in mid-2026. The page defines these as unique applications for a new or heavier large-user connection that had not yet been granted. The figure is cited with a link. The underlying dataset is not redistributed, and no licence is stated here. How many of the 15,498 are data centres is not stated.",
+          "2024 is an estimate. 2030 is an official scenario. The IEA’s Energy and AI report, CC BY 4.0, puts data centres at around 415 TWh in 2024 and around 945 TWh in 2030 in the base case. The 2024 figure is the IEA’s estimate. The 2030 figure is a scenario, not a Dutch forecast and not a meter reading.",
+        ],
+      },
+      {
+        id: "system",
+        kicker: "02",
+        heading: "How the chain fits together",
+        paragraphs: [
+          "The drawing is a schematic of roles. A solid line is a physical link or a money link. Cause and policy are dashed, and they stay off until you switch them on. Nothing on the drawing is a measured flow of electrons, wafers, or euros.",
+          "Select a node, or press Enter on it. The panel states the role, what goes in, what comes out, one indicator, and the Dutch anchor. Escape closes the panel.",
+        ],
+      },
+      {
+        id: "value",
+        kicker: "03",
+        heading: "Who earns what",
+        paragraphs: [
+          "Gross margin is what a filing prints: revenue minus the cost of revenue, as a share of revenue. It is not an order book, not a wafer count, and not the return a Dutch data-centre operator earns. The table has three printed margins. It has no market sizes. The last two rows are gaps.",
+          "NVIDIA’s Form 10-Q for the quarter ended 25 October 2026 prints a US GAAP gross margin of 74.8 percent. TSMC’s consolidated statements for the three months ended 30 September 2026 print 66 in the percent column beside gross profit. Dividing the printed gross profit by the printed net revenue gives 66.4 percent to one decimal. That ratio is ours. It is not the percent column, and it is not taken from a slide deck. ASML’s US GAAP statements for the quarter ended 27 September 2026 print a gross margin of 57.5 percent, and 121 lithography systems sold. Those systems exclude metrology and inspection. The release is datelined Veldhoven.",
+        ],
+      },
+      {
+        id: "dynamics",
+        kicker: "04",
+        heading: "Why it is changing",
+        paragraphs: [
+          "Demand, the price of a fixed test, the density of a rack, the queue, and the rules do different work.",
+          "Demand is the IEA path: about 415 TWh in 2024, an estimate, and about 945 TWh in 2030 in the base case, an official scenario. The chart of those scenarios is in the outlook.",
+          "Efficiency is the published price of passing one fixed test. A lower token price is not a lower electricity bill for a Dutch hall.",
+          "Power density is missing. There is no Dutch figure here in kilowatts per rack or watts per square metre. Nameplate megawatts remain a capacity, not energy.",
+          "The mid-2026 offtake queue is 15,498 businesses. The share that belongs to data centres is unknown, so the queue is a constraint on connections, not a measure of computing.",
+          "Draft cabinet decision of 10 June 2022 limiting hyperscale data centres to two areas; current legal status not verified. The EU energy-efficiency directive requires reporting from halls with installed IT power of at least 500 kW. CBS describes a Dutch reporting duty that follows that article. This page does not copy those reports.",
+        ],
+        links: [
+          { href: "/topics/digital-infrastructure/the-physical-digital-chain", label: "What physically limits computing" },
+        ],
+      },
+      {
+        id: "economy",
+        kicker: "05",
+        heading: "Who else is affected",
+        paragraphs: [
+          "A hall buys power, borrows to build, and takes land, water and a place in a queue that other businesses are also standing in.",
+          "Electricity demand and the price of power are the energy question. The fuel mix behind a Dutch data-centre kilowatt-hour is not in this article.",
+          "Financing a multi-year hall is a yield you type. The bond sketch is that calculation. Rates and inflation is the article that says what the yield is and is not.",
+          "Space, water and residual heat are not quantified here. Congestion is. The 15,498 businesses waiting for offtake capacity include firms that are not data centres. A data centre that takes a connection is a connection those other firms do not get yet. The data-centre share of the queue is unknown.",
+        ],
+        links: [
+          { href: "/topics/energy", label: "What power do Dutch data centres run on?" },
+          { href: "/models/bond-sensitivity", label: "Bond sensitivity, a financing sketch" },
+          { href: "/topics/rates-inflation/when-yields-move", label: "When yields move" },
+        ],
+      },
+      {
+        id: "outlook",
+        kicker: "06",
+        heading: "What is projected, and what is not",
+        paragraphs: [
+          "The world chart is the IEA’s scenarios. The United States chart is the LBNL range. Both are official scenarios, or estimates where the source says so. The Netherlands has no official forecast in the sources this article uses. CBS publishes the history and marks 2025 as provisional.",
+          "The slider applies a growth rate you choose to the 2025 CBS total of 5,664 GWh and carries it five years. The label on the chart says what that mark is. It is not a forecast.",
+        ],
+      },
+      {
+        id: "indicators",
+        kicker: "07",
+        heading: "What to watch",
+        paragraphs: [
+          "A figure stays only if the unit, the date, the source and the label are visible. Observation, estimate, official scenario and illustrative are different claims. Rows with no number are on the list so the absence is visible. Activity and traffic are missing. Memory prices are missing.",
+        ],
+        links: [{ href: "/methodology", label: "How observed, estimate and scenario are labelled" }],
+      },
+    ],
+  },
+  {
     id: "the-physical-digital-chain",
     slug: "the-physical-digital-chain",
     topicId: "digital-infrastructure",
@@ -558,6 +664,11 @@ export function articlesForTopic(topicId: string) {
 }
 
 export function countWords(article: Article) {
-  const text = [article.title, article.deck, ...article.sections.flatMap((section) => [section.heading, ...section.paragraphs])].join(" ");
+  const text = [article.title, article.deck, article.shortAnswer ?? "", ...article.sections.flatMap((section) => [section.heading, ...section.paragraphs])].join(" ");
   return text.split(/\s+/).filter(Boolean).length;
+}
+
+/** About 230 words a minute, at least one minute. */
+export function readingMinutes(article: Article) {
+  return Math.max(1, Math.round(countWords(article) / 230));
 }

@@ -6,8 +6,17 @@ import { wheatShortAnswer } from "@/lib/data/wheat-story";
 
 describe("question-led guide", () => {
   it("points the header at questions, atlas, tools, sources and about", () => {
-    expect(primaryNav.map((item) => item.label)).toEqual(["Questions", "Atlas", "Tools", "Sources", "About"]);
-    expect(primaryNav.map((item) => item.href)).toEqual(["/topics", "/atlas", "/models", "/sources", "/about"]);
+    expect(primaryNav.map((item) => item.label)).toEqual(["Energy", "Digital", "Food", "Rates", "Sources", "About"]);
+    expect(primaryNav.map((item) => item.href)).toEqual([
+      "/topics/energy",
+      "/topics/digital-infrastructure",
+      "/topics/food-agriculture",
+      "/topics/rates-inflation",
+      "/sources",
+      "/about",
+    ]);
+    expect(primaryNav.map((item) => item.href)).not.toContain("/atlas");
+    expect(primaryNav.map((item) => item.href)).not.toContain("/models");
     expect(footerNav.map((item) => item.href)).toContain("/newsletter");
     expect(primaryNav.map((item) => item.href)).not.toContain("/newsletter");
   });

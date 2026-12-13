@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChainMap } from "@/components/chain-map";
+import { GridFigure } from "@/components/digital-hub";
 import { ElectricityCharts, InferenceCostChart, TokenMixCalculator } from "@/components/digital-charts";
 import { FaoExcerptTable } from "@/components/fao-excerpt";
 import { EurostatFoodCharts } from "@/components/food-charts";
@@ -9,19 +10,27 @@ import { FoodNotes } from "@/components/food-notes";
 import { FoodChain } from "@/components/food-chain";
 import { FoodComparison } from "@/components/food-comparison";
 import { FoodLevelSketch } from "@/components/food-level-sketch";
-import { Container, Figure, InkLink, TextLink } from "@/components/editorial";
+import { BondModelPanel } from "@/components/bond-model-panel";
+import { OilModelPanel } from "@/components/oil-model-panel";
+import { ElectricityFigure } from "@/components/electricity-figures";
+import { Container, TextLink } from "@/components/editorial";
 import { ScenarioFan } from "@/components/scenario-fan";
-import { articleBySlug, articles } from "@/lib/content/articles";
+import { articleBySlug, articles, articlesForTopic, readingMinutes } from "@/lib/content/articles";
 import { topicById } from "@/lib/content/topics";
-import { imageById } from "@/lib/content/images";
-import { modelById } from "@/lib/content/models";
 import { sourceById } from "@/lib/content/sources";
 import { wikipediaAdaptation } from "@/lib/content/rights";
 import { pageMetadata } from "@/lib/content/seo";
-import { ElectricityFigure } from "@/components/electricity-figures";
 import { electricityShortAnswer } from "@/lib/data/electricity";
 import { wheatShortAnswer } from "@/lib/data/wheat-story";
 import { WheatExporterTable, WheatHarvest, WheatMaps, WheatTimeline } from "@/components/wheat-question";
+
+const gridAliases: Record<string, string[]> = {
+  overview: ["data-centers"],
+  system: ["networks"],
+  value: ["chips"],
+  dynamics: ["capabilities"],
+  indicators: ["activity"],
+};
 
 export function generateStaticParams() {
   return articles.map((article) => ({ topic: article.topicId, article: article.slug }));
@@ -35,8 +44,8 @@ export async function generateMetadata({
   const { topic, article: slug } = await params;
   const article = articleBySlug(topic, slug);
   return pageMetadata({
-    title: article?.title ?? "Research",
-    description: article?.shortAnswer || article?.deck || "A dated Macro Atlas question.",
+    title: article?.title ?? "Article",
+    description: article?.shortAnswer || article?.deck || "A Macro Atlas article.",
     path: `/topics/${topic}/${slug}`,
   });
 }
@@ -49,166 +58,183 @@ export default async function ArticlePage({
   const { topic, article: slug } = await params;
   const article = articleBySlug(topic, slug);
   if (!article) notFound();
-  const image = article.imageId ? imageById(article.imageId) : undefined;
-  const model = article.modelId ? modelById(article.modelId) : undefined;
+  const theme = topicById(article.topicId);
+  const standfirst =
+    article.id === "where-wheat-comes-from"
+      ? wheatShortAnswer()
+      : article.id === "dunkelflaute"
+        ? electricityShortAnswer()
+        : article.shortAnswer || article.deck;
+  const others = articlesForTopic(article.topicId).filter((item) => item.id !== article.id);
 
   return (
     <Container className="py-12">
       <p className="text-sm text-[#3f4651]">
-        <TextLink href="/topics">Topics</TextLink>
+        <TextLink href="/topics">Themes</TextLink>
         <span> / </span>
-        <TextLink href={`/topics/${article.topicId}`}>{topicById(article.topicId)?.title ?? article.topicId}</TextLink>
+        <TextLink href={`/topics/${article.topicId}`}>{theme?.title ?? article.topicId}</TextLink>
       </p>
-      <h1 className="mt-6 max-w-4xl font-display text-[3.2rem] leading-[0.92] font-semibold tracking-[-0.03em] md:text-7xl">
-        {article.title}
-      </h1>
-      <p className="mt-5 max-w-2xl text-xl leading-relaxed text-[#3f4651]">{article.deck}</p>
-      <p className="mt-4 text-sm text-[#3f4651]">Published {article.published}. Macro Atlas editorial desk. No individual analyst credential is claimed. Last content check: {article.updated}. Coverage is the dated extracts named in Sources, not a live feed.</p>
-      {article.shortAnswer || article.id === "where-wheat-comes-from" || article.id === "dunkelflaute" ? (
-        <aside className="mt-8 max-w-3xl border border-[#d9d3c6] bg-white p-5">
-          <p className="text-xs font-medium tracking-wide text-[#8a5a12]">Short answer</p>
-          <p className="mt-2 text-lg leading-relaxed">
-            {article.id === "where-wheat-comes-from"
-              ? wheatShortAnswer()
-              : article.id === "dunkelflaute"
-                ? electricityShortAnswer()
-                : article.shortAnswer}
-          </p>
-        </aside>
-      ) : null}
-      <nav className="mt-6 max-w-3xl" aria-label="On this page">
-        <ol className="space-y-1 text-sm">
-          {article.sections.map((section, index) => (
-            <li key={section.id}>
-              <a className="underline-offset-4 hover:underline" href={`#${section.id}`}>
-                {index + 1}. {section.heading}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-      {image ? (
-        <div className="mt-8">
-          <Figure image={image} priority />
-        </div>
-      ) : null}
-      {article.id === "the-physical-digital-chain" ? (
-        <div className="mt-8">
-          <ChainMap />
-        </div>
-      ) : null}
-      <div className="mt-10 grid min-w-0 items-start gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]">
-        <div className="min-w-0 space-y-10">
-          {article.sections.map((section) => (
-            <section key={section.id} id={section.id} className="scroll-mt-24 border-t border-[#e4e6ea] pt-6">
-              <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-4">
-                <p className="font-display text-3xl font-semibold">{section.kicker}</p>
-                <div className="min-w-0">
-                  <h2 className="text-2xl font-medium">{section.heading}</h2>
-                  {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph.slice(0, 48)} className="mt-3 leading-relaxed">
-                      {paragraph}
-                    </p>
-                  ))}
-                  {article.id === "the-physical-digital-chain" && section.id === "data-centers" ? (
-                    <div className="mt-6">
-                      <ElectricityCharts />
-                    </div>
-                  ) : null}
-                  {article.id === "the-physical-digital-chain" && section.id === "capabilities" ? (
-                    <div className="mt-6">
-                      <InferenceCostChart />
-                      <TokenMixCalculator />
-                    </div>
-                  ) : null}
-                  {article.id === "why-the-grocery-bill-lags" && section.id === "two-prices" ? (
-                    <>
-                      <FoodComparison />
-                      <FaoExcerptTable />
-                      <EurostatFoodCharts />
-                    </>
-                  ) : null}
-                  {article.id === "why-the-grocery-bill-lags" && section.id === "level" ? (
-                    <FoodLevelSketch />
-                  ) : null}
-                  {article.id === "why-the-grocery-bill-lags" && section.id === "path" ? <FoodChain /> : null}
-                  {article.id === "where-wheat-comes-from" && section.id === "maps" ? <WheatMaps /> : null}
-                  {article.id === "where-wheat-comes-from" && section.id === "exporters" ? <WheatExporterTable /> : null}
-                  {article.id === "where-wheat-comes-from" && section.id === "harvest" ? <WheatHarvest /> : null}
-                  {article.id === "where-wheat-comes-from" && section.id === "black-sea" ? <WheatTimeline /> : null}
-                  {article.id === "dunkelflaute" ? <ElectricityFigure sectionId={section.id} /> : null}
-                  {section.links ? (
-                    <ul className="mt-4 space-y-2 text-sm">
-                      {section.links.map((link) => (
-                        <li key={link.href}>
-                          <TextLink href={link.href}>{link.label}</TextLink>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              </div>
+      <header className="mt-6 max-w-[72ch]">
+        <h1 className="font-display text-[3rem] leading-[0.92] font-semibold tracking-[-0.03em] md:text-7xl">{article.title}</h1>
+        <p className="mt-5 text-xl leading-relaxed text-[#3f4651]">{standfirst}</p>
+        <p className="mt-4 text-sm text-[#3f4651]">
+          Published {article.published}. Updated {article.updated}. {readingMinutes(article)} min read. Macro Atlas. Dated extracts, not a live feed.
+        </p>
+      </header>
+      <div className="mt-10 lg:grid lg:grid-cols-[14rem_minmax(0,72ch)] lg:items-start lg:gap-12">
+        <nav className="mb-8 lg:sticky lg:top-8 lg:mb-0" aria-label="On this page">
+          <p className="text-sm font-medium">Contents</p>
+          <ol className="mt-3 space-y-2 text-sm">
+            {article.sections.map((section, index) => (
+              <li key={section.id}>
+                <a className="underline-offset-4 hover:underline" href={`#${section.id}`}>
+                  {index + 1}. {section.heading}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <div className="min-w-0">
+          {article.id === "the-physical-digital-chain" ? (
+            <div className="mb-10">
+              <ChainMap />
+            </div>
+          ) : null}
+          <div className="space-y-12">
+            {article.sections.map((section) => (
+              <section key={section.id} id={section.id} className="scroll-mt-24">
+                {(article.id === "can-the-grid-keep-up" ? (gridAliases[section.id] ?? []) : []).map((alias) => (
+                  <span key={alias} id={alias} className="sr-only" />
+                ))}
+                <h2 className="font-display text-4xl leading-none font-semibold">{section.heading}</h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 80)} className="mt-4 max-w-[70ch] leading-relaxed">
+                    {paragraph}
+                  </p>
+                ))}
+                <ArticleFigure articleId={article.id} sectionId={section.id} />
+                {section.links ? (
+                  <ul className="mt-4 max-w-[70ch] space-y-2 text-sm">
+                    {section.links.map((link) => (
+                      <li key={link.href}>
+                        <TextLink href={link.href}>{link.label}</TextLink>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </section>
+            ))}
+          </div>
+          <details className="mt-14 max-w-[70ch] border-t border-[#e4e6ea] pt-6">
+            <summary className="flex min-h-11 cursor-pointer items-center text-base font-medium">Sources and method</summary>
+            <div className="mt-4 space-y-4 text-sm leading-relaxed">
+              <p>
+                Figures in this article are labelled observation, estimate, official scenario, or illustrative where a chart states a label.{" "}
+                <TextLink href="/methodology">Methodology</TextLink> records what is calculated and what is only drawn.
+              </p>
+              {article.sourceIds.some((id) => id.startsWith("wikipedia-")) ? (
+                <p>
+                  Wikipedia contributors, retrieved 7 November 2026.{" "}
+                  <a className="underline underline-offset-4" href={wikipediaAdaptation.licenseUrl}>
+                    {wikipediaAdaptation.licenseName}
+                  </a>
+                  . {wikipediaAdaptation.changeNote}
+                </p>
+              ) : null}
+              <ul className="space-y-2">
+                {article.sourceIds.map((id) => {
+                  const source = sourceById(id);
+                  if (!source) return null;
+                  return (
+                    <li key={id}>
+                      <Link href={`/sources#${id}`} className="underline underline-offset-4">
+                        {source.title}
+                      </Link>
+                      <span className="text-[#3f4651]">
+                        {" "}
+                        · {source.publisher} · retrieved {source.retrieved}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </details>
+          {article.id === "why-the-grocery-bill-lags" ? <FoodNotes /> : null}
+          {others.length > 0 ? (
+            <section className="mt-14 max-w-[70ch] border-t border-[#e4e6ea] pt-8">
+              <h2 className="text-sm font-medium text-[#3f4651]">More in this theme</h2>
+              <ul className="mt-4 space-y-4">
+                {others.map((item) => (
+                  <li key={item.id}>
+                    <Link href={`/topics/${item.topicId}/${item.slug}`} className="text-lg underline underline-offset-4">
+                      {item.title}
+                    </Link>
+                    <p className="mt-1 text-sm leading-relaxed text-[#3f4651]">{item.deck}</p>
+                  </li>
+                ))}
+              </ul>
             </section>
-          ))}
+          ) : null}
         </div>
-        <aside className="min-w-0 border border-[#e4e6ea] bg-[#fafafa] p-5 lg:sticky lg:top-6">
-          <h2 className="text-lg font-medium">
-            {article.id === "the-hormuz-question" ? "The working hypothesis" : "Where to test it"}
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#3f4651]">
-            {article.id === "the-hormuz-question"
-              ? "A disruption does not translate directly into a price forecast. The drawing below has no numbers. The model asks you to type a price."
-              : article.id === "the-physical-digital-chain"
-                ? "The charts cite stated electricity anchors and four separate inference-price endpoints. The token-mix box is arithmetic you type. Oil stays on the energy topic. A financing assumption stays on the bond sketch. Neither one is a chip count."
-                  : article.id === "dunkelflaute"
-                  ? "The week is Energy-Charts public generation and load. The flat line is illustrative. Day-ahead prices are cited, not plotted. The adequacy ranges are TenneT and ERAA scenarios, published in the government letter."
-                  : article.id === "where-wheat-comes-from"
-                    ? "The maps and the table use FAOSTAT tonnes. They do not set a grocery price. The bill question is a different page."
-                  : article.id === "why-the-grocery-bill-lags"
-                    ? "The shop charts are Eurostat. The world index is an eight-month table, not a chart. The wheat map is a separate question."
-                    : model?.summary}
-          </p>
-          {article.id === "the-hormuz-question" ? (
-            <div className="mt-4">
-              <ScenarioFan caption="Illustrative pathways — not observed Hormuz volumes, and not a price forecast." />
-            </div>
-          ) : null}
-          {model ? (
-            <div className="mt-5">
-              <p className="text-sm leading-relaxed">{model.formula}</p>
-              <div className="mt-4">
-                <InkLink href={model.href}>
-                  {article.id === "the-hormuz-question" ? "Explore the scenario" : "Open the model"}
-                </InkLink>
-              </div>
-            </div>
-          ) : null}
-          {article.sourceIds.some((id) => id.startsWith("wikipedia-")) ? (
-            <p className="mt-6 text-sm leading-relaxed text-[#3f4651]">
-              Wikipedia contributors, retrieved 7 November 2026.{" "}
-              <a className="underline underline-offset-4" href={wikipediaAdaptation.licenseUrl}>
-                {wikipediaAdaptation.licenseName}
-              </a>
-              . {wikipediaAdaptation.changeNote}
-            </p>
-          ) : null}
-          <h3 className="mt-6 text-sm font-medium">Sources in this essay</h3>
-          <ul className="mt-2 space-y-2 text-sm">
-            {article.sourceIds.map((id) => {
-              const source = sourceById(id);
-              if (!source) return null;
-              return (
-                <li key={id}>
-                  <Link href={`/sources#${id}`} className="underline underline-offset-4">
-                    {source.title}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </aside>
       </div>
-      {article.id === "why-the-grocery-bill-lags" ? <FoodNotes /> : null}
     </Container>
   );
+}
+
+function ArticleFigure({ articleId, sectionId }: { articleId: string; sectionId: string }) {
+  if (articleId === "dunkelflaute" && sectionId !== "method") return <ElectricityFigure sectionId={sectionId} />;
+  if (articleId === "can-the-grid-keep-up") return <GridFigure sectionId={sectionId} />;
+  if (articleId === "the-physical-digital-chain" && sectionId === "data-centers") {
+    return (
+      <div className="mt-6">
+        <ElectricityCharts />
+      </div>
+    );
+  }
+  if (articleId === "the-physical-digital-chain" && sectionId === "capabilities") {
+    return (
+      <div className="mt-6">
+        <InferenceCostChart />
+        <TokenMixCalculator />
+      </div>
+    );
+  }
+  if (articleId === "the-hormuz-question" && sectionId === "what-could-invalidate") {
+    return (
+      <div className="mt-6">
+        <ScenarioFan caption="Illustrative pathways. Not observed Hormuz volumes, and not a price forecast." />
+      </div>
+    );
+  }
+  if (articleId === "from-barrel-to-margin" && sectionId === "example") {
+    return (
+      <div className="mt-6">
+        <OilModelPanel />
+      </div>
+    );
+  }
+  if (articleId === "when-yields-move" && sectionId === "duration") {
+    return (
+      <div className="mt-6">
+        <BondModelPanel />
+      </div>
+    );
+  }
+  if (articleId === "why-the-grocery-bill-lags" && sectionId === "two-prices") {
+    return (
+      <>
+        <FoodComparison />
+        <FaoExcerptTable />
+        <EurostatFoodCharts />
+      </>
+    );
+  }
+  if (articleId === "why-the-grocery-bill-lags" && sectionId === "level") return <FoodLevelSketch />;
+  if (articleId === "why-the-grocery-bill-lags" && sectionId === "path") return <FoodChain />;
+  if (articleId === "where-wheat-comes-from" && sectionId === "maps") return <WheatMaps />;
+  if (articleId === "where-wheat-comes-from" && sectionId === "exporters") return <WheatExporterTable />;
+  if (articleId === "where-wheat-comes-from" && sectionId === "harvest") return <WheatHarvest />;
+  if (articleId === "where-wheat-comes-from" && sectionId === "black-sea") return <WheatTimeline />;
+  return null;
 }

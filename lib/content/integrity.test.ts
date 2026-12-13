@@ -31,6 +31,7 @@ describe("content graph", () => {
       "the-hormuz-question",
       "from-barrel-to-margin",
       "when-yields-move",
+      "can-the-grid-keep-up",
       "the-physical-digital-chain",
       "why-the-grocery-bill-lags",
       "where-wheat-comes-from",
@@ -39,7 +40,9 @@ describe("content graph", () => {
     for (const article of articles) {
       expect(countWords(article)).toBeGreaterThan(700);
       expect(topicById(article.topicId)).toBeTruthy();
-      expect(article.published).toBe(article.slug === "dunkelflaute" ? "2026-12-13" : "2026-11-07");
+      expect(article.published).toBe(
+        article.slug === "dunkelflaute" || article.slug === "can-the-grid-keep-up" ? "2026-12-13" : "2026-11-07",
+      );
     }
   });
 
@@ -76,13 +79,23 @@ describe("content graph", () => {
     expect(blob).not.toMatch(/lorem ipsum/i);
     expect(blob).not.toMatch(/guaranteed return/i);
     const digital = topicById("digital-infrastructure");
-    expect(digital?.sections.map((section) => section.id)).toEqual([
-      "chips",
-      "data-centers",
-      "networks",
-      "activity",
-      "capabilities",
+    expect(digital?.intro.length).toBeGreaterThan(0);
+    const grid = articles.find((article) => article.slug === "can-the-grid-keep-up");
+    expect(grid?.topicId).toBe("digital-infrastructure");
+    expect(grid?.sections.map((section) => section.id)).toEqual([
+      "overview",
+      "system",
+      "value",
+      "dynamics",
+      "economy",
+      "outlook",
+      "indicators",
     ]);
+    expect(JSON.stringify(grid)).toMatch(/Can the grid keep up with computing/);
+    expect(JSON.stringify(grid)).toMatch(/draft cabinet decision of 10 June 2022/i);
+    expect(JSON.stringify(grid)).not.toMatch(/final cabinet decision/i);
+    expect(JSON.stringify(grid)).not.toMatch(/Enexis/);
+    expect(JSON.stringify(grid)).toMatch(/What power do Dutch data centres run on/);
     const dossier = articles.find((article) => article.slug === "the-physical-digital-chain");
     expect(dossier?.imageId).toBe("digital-hero");
     const hero = imageById("digital-hero");
